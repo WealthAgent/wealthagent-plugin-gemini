@@ -1,0 +1,8 @@
+/artifacts/
+.task/
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+.DS_Store

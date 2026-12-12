@@ -1,0 +1,26 @@
+version: '3'
+
+tasks:
+  default:
+    cmds: [task --list]
+    silent: true
+  skills:sync:
+    desc: Import workflows from a matching JSON export
+    cmds: ['node scripts/skills.mjs sync {{.CLI_ARGS}}']
+  skills:check:
+    desc: Check workflow integrity and optionally compare a JSON export
+    cmds: ['node scripts/skills.mjs check {{.CLI_ARGS}}']
+  gemini:check:
+    desc: Validate the self-contained Gemini bundle offline
+    cmds: [node scripts/gemini.mjs check]
+  gemini:package:
+    desc: Build and inspect a reproducible ZIP for local installation
+    cmds: [node scripts/gemini.mjs package]
+  test:
+    desc: Check validation failures, safe imports and archive contents
+    cmds: [node --test tests/*.test.mjs]
+  verify:
+    desc: Validate the distribution and run offline tests
+    cmds:
+      - task: gemini:check
+      - task: test
