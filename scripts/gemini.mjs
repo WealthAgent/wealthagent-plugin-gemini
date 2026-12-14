@@ -41,8 +41,8 @@ export function checkPlugin(directory = root) {
   assert.deepEqual(manifest, {
     $schema: 'https://antigravity.google/schemas/v1/plugin.json',
     name: 'wealthagent', displayName: 'WealthAgent', version, description, logo: icon,
-    author: { name: 'WealthAgent Inc.', url: 'https://wealthagent.ca/' },
-    homepage: 'https://wealthagent.ca/', repository: 'https://github.com/WealthAgent/wealthagent-plugin-gemini',
+    author: { name: 'WealthAgent Inc.', url: 'https://wealthagent.ca/en-ca/' },
+    homepage: 'https://wealthagent.ca/en-ca/', repository: 'https://github.com/WealthAgent/wealthagent-plugin-gemini',
     license: 'Proprietary',
   }, 'Unexpected plugin metadata');
   for (const values of [suggestedPrompts, keywords]) {
@@ -54,12 +54,12 @@ export function checkPlugin(directory = root) {
   assert(!/\b(?:developer\s+tool\w*|publisher|reviewer|submission|task\s+verify|sha-?256)\b|file:\/\/|\/(?:Users|home|private|tmp)\//i.test(guide),
     'Check public guide content');
   assert([url, 'Plus', 'Premium', 'outside Quebec', 'Connections', 'read-only',
-    'Customer connections to WealthAgent are currently unavailable', 'https://wealthagent.ca/contact/',
+    'Customer connections to WealthAgent are currently unavailable', 'https://wealthagent.ca/en-ca/contact/',
     'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/terms-of-service/',
     'gemini extensions install ' + manifest.repository, 'agy plugin install ' + manifest.repository]
     .every(value => guide.includes(value)), 'Missing access or installation information');
   const allowed = new Set([url, manifest.repository, manifest.homepage, 'https://policies.google.com/privacy',
-    'https://wealthagent.ca/contact/', 'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/terms-of-service/']);
+    'https://wealthagent.ca/en-ca/contact/', 'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/terms-of-service/']);
   for (const [, href] of guide.matchAll(/\]\(([^)]+)\)/g)) {
     assert(allowed.has(href) || files.has(href), 'Unexpected guide link');
   }

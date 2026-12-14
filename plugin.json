@@ -12,9 +12,9 @@
   ],
   "author": {
     "name": "WealthAgent Inc.",
-    "url": "https://wealthagent.ca/"
+    "url": "https://wealthagent.ca/en-ca/"
   },
-  "homepage": "https://wealthagent.ca/",
+  "homepage": "https://wealthagent.ca/en-ca/",
   "repository": "https://github.com/WealthAgent/wealthagent-plugin-gemini",
   "license": "Proprietary",
   "keywords": [

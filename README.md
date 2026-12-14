@@ -71,6 +71,6 @@ Forecasts are estimates based on saved assumptions. WealthAgent provides
 self-directed retirement modelling software and does not provide financial,
 investment, tax or legal advice.
 
-[WealthAgent](https://wealthagent.ca/) · [Support](https://wealthagent.ca/contact/) · [Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/)
+[WealthAgent](https://wealthagent.ca/en-ca/) · [Support](https://wealthagent.ca/en-ca/contact/) · [Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/)
 
 Copyright WealthAgent Inc. All rights reserved. The plugin and brand assets are proprietary.
