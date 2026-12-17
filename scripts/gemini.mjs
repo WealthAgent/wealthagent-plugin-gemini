@@ -53,7 +53,7 @@ export function checkPlugin(directory = root) {
   const guide = files.get('README.md').toString().replace(/\s+/g, ' ');
   assert(!/\b(?:developer\s+tool\w*|publisher|reviewer|submission|task\s+verify|sha-?256)\b|file:\/\/|\/(?:Users|home|private|tmp)\//i.test(guide),
     'Check public guide content');
-  assert([url, 'Plus', 'Premium', 'outside Quebec', 'Connections', 'read-only',
+  assert([url, 'Plus', 'Premium', 'residents of Canada who have', 'Connections', 'read-only',
     'Customer connections to WealthAgent are currently unavailable', 'https://wealthagent.ca/en-ca/contact/',
     'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/terms-of-service/',
     'gemini extensions install ' + manifest.repository, 'agy plugin install ' + manifest.repository]

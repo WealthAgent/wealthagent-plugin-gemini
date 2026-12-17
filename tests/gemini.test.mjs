@@ -100,7 +100,7 @@ test('checks disclosures, public links and credentials', () => {
     writeFileSync(file, original + extra);
     assert.throws(() => checkPlugin(copy.path));
   }
-  writeFileSync(file, original.replace('outside Quebec', ''));
+  writeFileSync(file, original.replace('residents of Canada', ''));
   assert.throws(() => checkPlugin(copy.path), /Missing access/);
 });
 

@@ -41,7 +41,7 @@ This preview does not add a connected app to Gemini on the web or mobile.
 
 ## Access and privacy
 
-WealthAgent is available to residents of Canada outside Quebec who have
+WealthAgent is available to residents of Canada who have
 reached the age of majority in their province or territory. You need
 WealthAgent Plus or Premium. Premium also includes access to saved
 recommendations and scenario changes. Google’s own terms and charges may apply.
