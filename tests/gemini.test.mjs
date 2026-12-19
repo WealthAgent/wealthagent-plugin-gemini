@@ -111,6 +111,17 @@ test('reproduces an installable archive with only the two manifests, connection,
   const bytes = readFileSync(archive);
   assert.equal(path.basename(archive), 'wealthagent-gemini-' + version + '.zip');
   assert.deepEqual(readFileSync(build(copy.path, output.path)), bytes);
+
+  const previous = process.cwd();
+  try {
+    process.chdir(output.path);
+    const relative = build(copy.path, 'dist');
+    assert.equal(path.resolve(relative), path.resolve('dist', path.basename(archive)));
+    assert.deepEqual(readFileSync(relative), bytes);
+  } finally {
+    process.chdir(previous);
+  }
+
   const names = execFileSync('unzip', ['-Z1', archive], { encoding: 'utf8' }).trim().split('\n');
   assert.deepEqual(names, ['README.md', 'assets/wealthagent-icon.png', 'gemini-extension.json',
     'mcp_config.json', 'plugin.json', ...skills]);

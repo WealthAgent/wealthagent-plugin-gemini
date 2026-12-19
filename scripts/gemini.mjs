@@ -81,7 +81,8 @@ export function build(directory = root, output = path.resolve(import.meta.dirnam
   }
   // Store files in sorted order without machine-specific extras or compression differences.
   const env = { PATH: process.env.PATH, TZ: 'UTC', LC_ALL: 'C' };
-  const archive = path.join(cwd, 'plugin.zip');
+  // zip and unzip run inside staging, even when the caller supplied a relative output path.
+  const archive = path.resolve(cwd, 'plugin.zip');
   execFileSync('zip', ['-0Xq', archive, ...inventory], { cwd, env });
   const unzip = (...args) => execFileSync('unzip', args, { cwd, env });
   assert.deepEqual(unzip('-Z1', archive).toString().trim().split('\n'), inventory);
