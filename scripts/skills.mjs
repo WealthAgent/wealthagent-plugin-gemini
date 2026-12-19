@@ -59,9 +59,11 @@ export function verifyExport(directory, bytes, sync = false) {
     const contents = JSON.parse(bytes);
     assert.deepEqual(Object.keys(contents).sort(), skills, 'Unexpected skill inventory');
     for (const name of skills) {
+      const expected = Buffer.from(contents[name], 'utf8');
+      if (files.get(name)?.equals(expected)) continue;
       const file = path.join(directory, name);
       mkdirSync(path.dirname(file), { recursive: true });
-      writeFileSync(file, contents[name], 'utf8');
+      writeFileSync(file, expected);
     }
     files = readFiles(directory, skills, 'skills');
   }
