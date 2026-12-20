@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  accessSync, chmodSync, constants, lstatSync, mkdirSync, mkdtempDisposableSync,
+  readFileSync, readdirSync, renameSync, writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 
 export const root = path.resolve(import.meta.dirname, '..');
@@ -51,6 +54,31 @@ export function checkSkills(files) {
   return Buffer.from(serialized);
 }
 
+function repairSkills(directory, files, contents) {
+  const changes = [];
+  for (const name of skills) {
+    const expected = Buffer.from(contents[name], 'utf8');
+    if (files.get(name)?.equals(expected)) continue;
+    const file = path.join(directory, name);
+    if (files.has(name)) accessSync(file, constants.W_OK);
+    changes.push({ file, expected, mode: files.has(name) ? lstatSync(file).mode & 0o777 : undefined });
+  }
+  if (!changes.length) return;
+
+  // Verify every candidate before replacing any workflow. Each rename is
+  // atomic for one file. Rerun sync if a stop occurs between replacements.
+  using staging = mkdtempDisposableSync(path.join(directory, '.skills-sync-'));
+  const candidates = changes.map(({ file, expected, mode }, index) => {
+    const candidate = path.join(staging.path, String(index));
+    writeFileSync(candidate, expected, { flag: 'wx' });
+    assert(readFileSync(candidate).equals(expected), 'Incomplete staged workflow');
+    if (mode !== undefined) chmodSync(candidate, mode);
+    mkdirSync(path.dirname(file), { recursive: true });
+    return { candidate, file };
+  });
+  for (const { candidate, file } of candidates) renameSync(candidate, file);
+}
+
 export function verifyExport(directory, bytes, sync = false) {
   if (bytes) assert.equal(sha256(bytes), reviewed, 'Unreviewed skills export');
   let files = readFiles(directory, skills, 'skills');
@@ -58,13 +86,7 @@ export function verifyExport(directory, bytes, sync = false) {
     assert(bytes, 'An export is required for sync');
     const contents = JSON.parse(bytes);
     assert.deepEqual(Object.keys(contents).sort(), skills, 'Unexpected skill inventory');
-    for (const name of skills) {
-      const expected = Buffer.from(contents[name], 'utf8');
-      if (files.get(name)?.equals(expected)) continue;
-      const file = path.join(directory, name);
-      mkdirSync(path.dirname(file), { recursive: true });
-      writeFileSync(file, expected);
-    }
+    repairSkills(directory, files, contents);
     files = readFiles(directory, skills, 'skills');
   }
   const actual = checkSkills(files);
