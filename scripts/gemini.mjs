@@ -6,7 +6,7 @@ import { checkSkills, readFiles, root, sha256, skills } from './skills.mjs';
 
 const icon = 'assets/wealthagent-icon.png';
 const inventory = ['gemini-extension.json', 'plugin.json', 'mcp_config.json', 'README.md', icon, ...skills].sort();
-const source = ['.github/workflows/validate.yml', '.gitignore', '.node-version', 'Taskfile.yml',
+const source = ['.github/workflows/validate.yml', '.gitignore', '.node-version', 'LICENSE', 'Taskfile.yml',
   'scripts/gemini.mjs', 'scripts/skills.mjs', 'tests/gemini.test.mjs', 'tests/skills-sync.test.mjs'];
 const url = 'https://mcp.wealthagent.ca';
 const secret = /-----BEGIN .*PRIVATE KEY-----|\bBearer\s+\S+|\beyJ[\w-]+\.[\w-]+\.[\w-]+|\b(?:client[_-]?(?:id|secret)|password|api_key|access_token|refresh_token)["']?\s*[:=]\s*\S+/i;
