@@ -8,7 +8,7 @@ import path from 'node:path';
 
 export const root = path.resolve(import.meta.dirname, '..');
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const reviewed = 'c0bb4c384c26c8eb675824c50dc802abf17ce2159f092d2a6e77d25f28ee2dc0';
+const reviewed = '7faffccf54773e6c1f916d9d9e7c3ce9c3ad94950dbee944bccda974750137f2';
 export const skills = [
   ...['retirement-plans', 'scenario-comparison', 'cash-flow-analysis', 'tax-analysis',
     'withdrawal-analysis', 'stress-test-review', 'estate-analysis']

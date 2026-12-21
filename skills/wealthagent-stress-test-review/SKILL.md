@@ -14,10 +14,22 @@ the user can run and save a test in WealthAgent.
 2. Check each result's `revision_status`, `saved_plan_revision` and the
    current plan revision. Label historical or uncertain results clearly.
    Never combine different revisions into a current assessment.
-3. Explain the reported score using its stated meaning. Distinguish a
-   simulated probability from a single scenario outcome. Keep the first
-   shortfall year separate from the worst shortfall amount. Do not assign
-   that amount to a year without explicit evidence. Include relevant warnings.
+3. Explain Funding (money for yearly spending) and Debt/Tax (debts and
+   estate taxes left unpaid at the end). Include Legacy only for a saved
+   legacy goal. A missed legacy target can occur even when all bills are paid.
+4. Compare the original plan and test gaps in present value as of the saved
+   valuation date. Use each result's `saved_currency`. If missing, say the
+   currency was not recorded. Never infer it from the current plan.
+   For simulations, give the shortfall count out of all paths, the median
+   gap among affected paths and the largest gap. Categories can overlap.
+   Report each variation separately. Use a probability and its sampling
+   interval only for a simulation that reports them. Keep the first shortfall
+   year separate from the largest amount unless the saved data links them.
+   Preserve missing values and relevant warnings.
+5. If your client supports charts, use one when it helps explain the impact.
+   Compare saved plan, median and largest gaps with bars only when they
+   share a recorded currency. A separate chart can compare the share of
+   paths affected across variations. State the takeaway in plain language.
 
 ## Before reading a plan
 
