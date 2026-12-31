@@ -1,7 +1,6 @@
 # WealthAgent for Gemini
 
-**Preview · You can install the workflows in Gemini CLI or Google Antigravity.
-Customer connections to WealthAgent are currently unavailable.**
+Connect Gemini CLI or Google Antigravity to WealthAgent for read-only access to your saved plans.
 
 Explore how your saved Canadian retirement plan covers spending over time.
 Compare a saved scenario with your base plan to see which years change
@@ -19,7 +18,7 @@ The seven workflows cover plan details, scenario comparisons, cash flow,
 taxes, withdrawals, saved stress tests and estate projections.
 [See what each tool can read](skills/wealthagent-retirement-plans/references/tools.md).
 
-## Install the preview
+## Install the plugin
 
 Choose the command for the app you use. Review the requested permissions
 before installing. These commands install the workflows locally and give
@@ -37,7 +36,7 @@ gemini extensions install https://github.com/WealthAgent/wealthagent-plugin-gemi
 agy plugin install https://github.com/WealthAgent/wealthagent-plugin-gemini
 ```
 
-This preview does not add a connected app to Gemini on the web or mobile.
+This plugin does not add a connected app to Gemini on the web or mobile.
 
 ## Access and privacy
 
@@ -46,10 +45,17 @@ reached the age of majority in their province or territory. You need
 WealthAgent Plus or Premium. Premium also includes access to saved
 recommendations and scenario changes. Google’s own terms and charges may apply.
 
-When access becomes available, open **Manage account → Connections** in
-WealthAgent. Review the disclosure for the app you’re using, enable it and
-sign in with the same account in the app. If the app is missing, you cannot
-connect yet. Never paste passwords, tokens or financial records into chat.
+Open **Manage account → Connections** in
+WealthAgent. Review the disclosure for the app you’re using, then turn on
+its switch. If the app is missing, you cannot connect it yet.
+Gemini CLI and Google Antigravity have separate switches. Each starts off.
+
+- **Gemini CLI** — Install or update the extension and run `/mcp auth wealthagent` on the same computer as your browser.
+- **Google Antigravity** — In Antigravity CLI, open `/plugin`, expand **wealthagent** under **Installed**, and choose **Sign in**.
+
+Sign in with the same WealthAgent account and approve read-only access in
+your browser. Ask the app to list your plans. Never paste passwords, tokens
+or financial records into chat.
 
 The app can request information from `https://mcp.wealthagent.ca` and
 receive display names, household details, balances and projections.

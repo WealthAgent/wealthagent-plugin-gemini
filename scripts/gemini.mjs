@@ -9,6 +9,10 @@ const inventory = ['gemini-extension.json', 'plugin.json', 'mcp_config.json', 'R
 const source = ['.github/workflows/validate.yml', '.gitignore', '.node-version', 'LICENSE', 'Taskfile.yml',
   'scripts/gemini.mjs', 'scripts/skills.mjs', 'tests/gemini.test.mjs', 'tests/skills-sync.test.mjs'];
 const url = 'https://mcp.wealthagent.ca';
+const oauth = {
+  enabled: true, clientId: 'OrbjZeC8EiydLfOu', redirectUri: 'http://127.0.0.1:53721/oauth/callback',
+  scopes: ['wealthagent:read', 'offline_access'],
+};
 const secret = /-----BEGIN .*PRIVATE KEY-----|\bBearer\s+\S+|\beyJ[\w-]+\.[\w-]+\.[\w-]+|\b(?:client[_-]?(?:id|secret)|password|api_key|access_token|refresh_token)["']?\s*[:=]\s*\S+/i;
 
 export function checkPlugin(directory = root) {
@@ -20,7 +24,11 @@ export function checkPlugin(directory = root) {
     files.set(name, bytes);
     if (name === icon) continue;
     const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    assert(!secret.test(text), 'Possible credentials in ' + name);
+    // Only the production public ID in the CLI manifest may pass the raw credential scan.
+    const scanned = name === 'gemini-extension.json'
+      ? text.replace(/"clientId"\s*:\s*"([^"]*)"/, (field, id) => id === oauth.clientId ? '' : field)
+      : text;
+    assert(!secret.test(scanned), 'Possible credentials in ' + name);
   }
   assert.equal(sha256(files.get(icon)), '7adbe267ce7f08a03bdb1b0d6d60029d9071ab0f4bfddb8e80a8bb3ac5893a35', 'Unexpected icon');
   checkSkills(files);
@@ -29,9 +37,9 @@ export function checkPlugin(directory = root) {
   const { version, description } = extension;
   assert(typeof version === 'string' && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version), 'Invalid version');
   assert(typeof description === 'string' && description.length <= 160 && /read-only/i.test(description)
-    && description.includes('Customer connections are unavailable'), 'Missing access disclosure');
+    && !/preview|unavailable/i.test(description), 'Missing access disclosure');
   assert.deepEqual(extension, {
-    name: 'wealthagent', version, description, mcpServers: { wealthagent: { type: 'http', url } },
+    name: 'wealthagent', version, description, mcpServers: { wealthagent: { type: 'http', url, oauth } },
   }, 'Unexpected Gemini CLI configuration');
   assert.deepEqual(JSON.parse(files.get('mcp_config.json')), {
     mcpServers: { wealthagent: { url } },
@@ -53,8 +61,9 @@ export function checkPlugin(directory = root) {
   const guide = files.get('README.md').toString().replace(/\s+/g, ' ');
   assert(!/\b(?:developer\s+tool\w*|publisher|reviewer|submission|task\s+verify|sha-?256)\b|file:\/\/|\/(?:Users|home|private|tmp)\//i.test(guide),
     'Check public guide content');
+  assert(!/preview|currently unavailable/i.test(guide), 'Outdated access information');
   assert([url, 'Plus', 'Premium', 'residents of Canada who have', 'Connections', 'read-only',
-    'Customer connections to WealthAgent are currently unavailable', 'https://wealthagent.ca/en-ca/contact/',
+    '/mcp auth wealthagent', '/plugin', 'Sign in', 'https://policies.google.com/privacy', 'https://wealthagent.ca/en-ca/contact/',
     'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/terms-of-service/',
     'gemini extensions install ' + manifest.repository, 'agy plugin install ' + manifest.repository]
     .every(value => guide.includes(value)), 'Missing access or installation information');

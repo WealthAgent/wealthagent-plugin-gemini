@@ -1,11 +1,20 @@
 {
   "name": "wealthagent",
-  "version": "1.1.0",
-  "description": "Explore saved Canadian retirement plans, compare scenarios and review projected cash flow. Read-only preview. Customer connections are unavailable.",
+  "version": "1.2.0",
+  "description": "Connect Gemini CLI or Google Antigravity to WealthAgent for read-only access to saved Canadian retirement plans, scenarios and cash flow forecasts.",
   "mcpServers": {
     "wealthagent": {
       "type": "http",
-      "url": "https://mcp.wealthagent.ca"
+      "url": "https://mcp.wealthagent.ca",
+      "oauth": {
+        "enabled": true,
+        "clientId": "OrbjZeC8EiydLfOu",
+        "redirectUri": "http://127.0.0.1:53721/oauth/callback",
+        "scopes": [
+          "wealthagent:read",
+          "offline_access"
+        ]
+      }
     }
   }
 }

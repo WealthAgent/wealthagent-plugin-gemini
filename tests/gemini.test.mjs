@@ -38,7 +38,7 @@ test('both clients discover the same seven workflows and one tool reference', ()
   assert.deepEqual(readFileSync(file), files.get(skills[0]));
 });
 
-test('refuses extra servers, local execution, authorization settings and changed endpoints', () => {
+test('refuses extra servers, local execution, unexpected authorization settings and changed endpoints', () => {
   using copy = fixture();
   for (const name of ['mcp_config.json', 'gemini-extension.json']) {
     const file = path.join(copy.path, name);
@@ -48,13 +48,31 @@ test('refuses extra servers, local execution, authorization settings and changed
       { oauth: {} }, { headers: {} }, { trust: true }, { httpUrl: server.url + '/mcp' }]) {
       config.mcpServers.wealthagent = { ...server, ...change };
       writeFileSync(file, JSON.stringify(config));
-      assert.throws(() => checkPlugin(copy.path), /configuration/);
+      assert.throws(() => checkPlugin(copy.path), /configuration|credentials/);
     }
     config.mcpServers = { wealthagent: server, other: server };
     writeFileSync(file, JSON.stringify(config));
-    assert.throws(() => checkPlugin(copy.path), /configuration/);
+    assert.throws(() => checkPlugin(copy.path), /configuration|credentials/);
     writeFileSync(file, files.get(name));
   }
+});
+
+test('only the reviewed public CLI identity, loopback callback and read/refresh scopes are packaged', () => {
+  using copy = fixture();
+  const file = path.join(copy.path, 'gemini-extension.json');
+  const extension = JSON.parse(files.get('gemini-extension.json'));
+  const server = extension.mcpServers.wealthagent;
+  const original = server.oauth;
+  for (const change of [{ clientId: 'other' }, { clientSecret: 'example' }, { enabled: false },
+    { redirectUri: 'https://example.invalid/callback' }, { scopes: ['wealthagent:write'] },
+    { registrationUrl: 'https://example.invalid' }]) {
+    server.oauth = { ...original, ...change };
+    writeFileSync(file, JSON.stringify(extension));
+    assert.throws(() => checkPlugin(copy.path), /configuration|credentials/);
+  }
+  delete server.oauth;
+  writeFileSync(file, JSON.stringify(extension));
+  assert.throws(() => checkPlugin(copy.path), /configuration/);
 });
 
 test('rejects invalid versions, unexpected components and mismatched manifests', () => {
