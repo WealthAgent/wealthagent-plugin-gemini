@@ -75,6 +75,24 @@ test('only the reviewed public CLI identity, loopback callback and read/refresh 
   assert.throws(() => checkPlugin(copy.path), /configuration/);
 });
 
+test('matching descriptions must disclose current read-only access within 160 characters', () => {
+  using copy = fixture();
+  function setDescription(description) {
+    for (const name of ['gemini-extension.json', 'plugin.json']) {
+      const manifest = JSON.parse(files.get(name));
+      writeFileSync(path.join(copy.path, name), JSON.stringify({ ...manifest, description }));
+    }
+  }
+
+  const limit = 'Read-only access to saved plans. '.padEnd(159, 'x') + '.';
+  setDescription(limit);
+  checkPlugin(copy.path);
+  for (const description of [limit + '.', 'Edit plans', 'Read-only preview', 'Read-only access unavailable']) {
+    setDescription(description);
+    assert.throws(() => checkPlugin(copy.path), /Missing access disclosure/);
+  }
+});
+
 test('rejects invalid versions, unexpected components and mismatched manifests', () => {
   using copy = fixture();
   for (const name of ['gemini-extension.json', 'plugin.json']) {
