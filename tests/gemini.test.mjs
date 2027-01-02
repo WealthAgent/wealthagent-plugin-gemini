@@ -21,6 +21,21 @@ function fixture() {
   return copy;
 }
 
+test('checks each connection guide disclosure independently', () => {
+  using copy = fixture();
+  const file = path.join(copy.path, 'README.md');
+  const guide = readFileSync(file, 'utf8');
+  checkPlugin(copy.path);
+
+  for (const term of [
+    'Plus', 'Premium', 'Connections', 'read-only',
+    'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/en-ca/contact/',
+  ]) {
+    writeFileSync(file, guide.replaceAll(term, 'omitted'));
+    assert.throws(() => checkPlugin(copy.path), /Missing access or installation information/, term);
+  }
+});
+
 test('both clients discover the same seven workflows and one tool reference', () => {
   using copy = fixture();
   assert.equal(skills.filter(name => name.endsWith('/SKILL.md')).length, 7);
